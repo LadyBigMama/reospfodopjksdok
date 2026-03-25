@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1024 Gibberish Generator</title>
+    <style>
+      :root {
+        --bg: #f6efe4;
+        --panel: rgba(255, 252, 247, 0.86);
+        --ink: #1c140d;
+        --muted: #6a5849;
+        --accent: #b64a2f;
+        --accent-strong: #8e311b;
+        --border: rgba(28, 20, 13, 0.12);
+        --shadow: 0 24px 60px rgba(85, 47, 27, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 196, 135, 0.55), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(182, 74, 47, 0.28), transparent 32%),
+          linear-gradient(145deg, #f3eadb 0%, #f8f3ea 44%, #efe1d0 100%);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(900px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        padding: 32px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 5vw, 4.2rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin: 26px 0 18px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+        color: #fff7f0;
+        font: inherit;
+        font-weight: 700;
+        padding: 14px 22px;
+        cursor: pointer;
+        box-shadow: 0 12px 24px rgba(142, 49, 27, 0.22);
+      }
+
+      button:hover {
+        filter: brightness(1.03);
+      }
+
+      .count {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .output {
+        min-height: 320px;
+        margin-top: 8px;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.62);
+        padding: 22px;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.96rem;
+        line-height: 1.6;
+        letter-spacing: 0.045em;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 22px;
+          border-radius: 22px;
+        }
+
+        .output {
+          min-height: 260px;
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Random Gibberish</h1>
+      <p>Generates exactly 1024 lowercase letters of nonsense.</p>
+      <div class="controls">
+        <button id="generate" type="button">Generate New String</button>
+        <span class="count" id="count">1024 characters</span>
+      </div>
+      <section class="output" id="output" aria-live="polite"></section>
+    </main>
+
+    <script>
+      const LETTER_COUNT = 1024;
+      const alphabet = "abcdefghijklmnopqrstuvwxyz";
+      const output = document.getElementById("output");
+      const count = document.getElementById("count");
+      const button = document.getElementById("generate");
+
+      function generateGibberish(length) {
+        let result = "";
+        for (let i = 0; i < length; i += 1) {
+          const randomIndex = Math.floor(Math.random() * alphabet.length);
+          result += alphabet[randomIndex];
+        }
+        return result;
+      }
+
+      function renderGibberish() {
+        const gibberish = generateGibberish(LETTER_COUNT);
+        output.textContent = gibberish;
+        count.textContent = `${gibberish.length} characters`;
+      }
+
+      button.addEventListener("click", renderGibberish);
+      renderGibberish();
+    </script>
+  </body>
+</html>
